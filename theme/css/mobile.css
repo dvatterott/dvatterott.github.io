@@ -1,0 +1,53 @@
+/* Phone-width fixes (screens under 550px). Desktop layout is unchanged.
+   Loaded after main.css in base.html. */
+@media only screen and (max-width: 549px) {
+
+  /* Nav bar menu. The theme hides the menu links on phones and expects
+     octopress.js to build a dropdown next to the search box, but the search
+     box is off, so phones got no menu. Show the links as a wrapping row. */
+  body > nav ul.main-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .15em 1em;
+    margin: 0;
+    padding: .2em .75em;
+  }
+  body > nav ul.main-navigation li { list-style: none; }
+  body > nav ul.main-navigation a {
+    color: #6b6b6b;
+    font-family: "PT Sans", "Helvetica Neue", Arial, sans-serif;
+    text-shadow: #ebebeb 0 1px;
+    text-decoration: none;
+    font-size: 1em;
+    line-height: 1.8em;
+  }
+  body > nav ul.main-navigation a:hover { color: #2b2b2b; }
+  body > nav fieldset.mobile-nav { display: none; }
+
+  /* Hand-written pages (home, about me, publications), marked class="page".
+     Give them the same side margins as blog posts... */
+  #content > div.page { padding-left: 18px; padding-right: 18px; box-sizing: border-box; }
+
+  /* ...stack images above their text instead of floating beside it... */
+  #content > div.page img {
+    float: none !important;
+    display: block;
+    margin: 1.5em auto 1em !important;
+    max-width: 100%;
+    height: auto;
+  }
+  #content > div.page img + br { display: none; }
+
+  /* ...drop the spacer line breaks between sections... */
+  #content > div.page > br { display: none; }
+
+  /* ...and stop lists being shifted off the right edge. */
+  #content > div.page ul,
+  #content > div.page div {
+    float: none !important;
+    left: 0 !important;
+    width: auto !important;
+  }
+  #content > div.page ul { padding-left: 1.2em; }
+}
