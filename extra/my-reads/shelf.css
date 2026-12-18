@@ -1,0 +1,47 @@
+/* My Reads bookshelf — styled to match the Octopress theme on danvatterott.com.
+   Everything is scoped under .rs so it can't leak into the rest of the site. */
+.rs{--ink:#222;--mute:#6b6b6b;--line:#e0e0e0;--wood:#c9bfae;--link:#1863a1;--hi:#0181eb;--trace:#002b36;
+  font-family:"PT Sans","Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.4;margin-bottom:1.5em}
+.rs *{box-sizing:border-box;min-width:0}
+.rs-sum{font-size:1.05em;color:var(--mute);margin:0 0 1em}
+.rs-sum b{color:var(--ink);font-family:"PT Serif",Georgia,serif}
+.rs-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center}
+.rs-lg button{min-height:34px;padding:0 10px 0 7px;border:1px solid #d1d1d1;border-radius:.4em;background:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;font:inherit;font-size:14px;color:var(--ink)}
+.rs-lg i{width:13px;height:13px;border-radius:2px;background:var(--c)}
+.rs-lg small{color:var(--mute)}
+.rs-lg button[aria-pressed=true],.rs-ak button[aria-pressed=true]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+.rs-ak{font-size:13px;color:var(--mute);gap:2px 4px}
+.rs-ak button{border:1px solid transparent;background:none;cursor:pointer;min-height:30px;padding:0 6px;border-radius:.4em;font:inherit;font-size:13px;color:var(--link)}
+.rs-ak button:hover,.rs-lg button:hover{color:var(--hi)}
+.rs-ak b{display:inline-block;background:#586e75;color:#fff;font-size:10px;padding:1px 4px;border-radius:2px;margin-right:4px}
+.rs input{width:100%;min-height:38px;font:inherit;font-size:16px;padding:0 .6em;border:1px solid #b3b3b3;border-radius:.4em;background:#fff;color:var(--ink);margin:4px 0 6px}
+.rs input:focus{border-color:#80b1df;box-shadow:#80b1df 0 0 4px;outline:none}
+.rs button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.rs svg{width:100%;display:block}
+.rs .yr{font:bold 19px "PT Serif",Georgia,serif;fill:var(--ink)}
+.rs .cnt,.rs .mo{font-size:12px;fill:var(--mute)}
+.rs .plank{fill:var(--wood)}
+.rs .grid{stroke:var(--line)}
+.rs .sp{cursor:pointer;transition:opacity .15s}
+.rs .sp.dim{opacity:.12}
+.rs .sp.on>rect:first-child{stroke:var(--trace);stroke-width:2.5}
+.rs .sp text{font-size:11px;font-weight:bold;pointer-events:none}
+.rs .sp:focus{outline:none}.rs .sp:focus-visible>rect:first-child{stroke:var(--hi);stroke-width:3}
+.rs .cap{fill:#000;fill-opacity:.28;pointer-events:none}
+.rs .sp text.ini{font-size:9px;fill:#fff}
+.rs .thr path{fill:none;stroke:#002b36;stroke-opacity:.12;stroke-width:1}
+.rs .thr-on path{fill:none;stroke:var(--trace);stroke-width:2.5;stroke-opacity:0;pointer-events:none;transition:stroke-opacity .2s}
+.rs .thr-on circle{fill:var(--trace);opacity:0;pointer-events:none}
+.rs .thr-on .on{stroke-opacity:.9;opacity:1}
+.rs-card{margin-top:1em;min-height:3em}
+.rs-card article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;border-top:4px solid var(--c,#586e75);padding-top:16px}
+.rs-cov{width:96px;aspect-ratio:2/3;border-radius:.3em;background:var(--c,#586e75);display:grid;place-items:center;padding:8px;color:#fff;font:14px/1.15 "PT Serif",Georgia,serif;text-align:center;overflow:hidden;box-shadow:rgba(0,0,0,.15) 0 1px 4px}
+.rs-cov img{width:100%;height:100%;object-fit:cover}
+.rs-card h3{font:bold 1.3em/1.2 "PT Serif",Georgia,serif;margin:0 0 .3em}
+.rs-meta{color:var(--mute);font-size:.95em;margin-bottom:.6em}
+.rs-card p{font-family:"PT Serif",Georgia,serif;margin:0;max-width:68ch}
+.rs-au{margin-top:10px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rs-au button{min-height:32px;padding:0 12px;border:1px solid #b3b3b3;border-radius:.4em;background:#fff;cursor:pointer;font:inherit;color:var(--link)}
+.rs-hint{color:var(--mute)}
+@media (max-width:600px){.rs-lg,.rs-ak{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rs-lg button,.rs-ak button,.rs-ak span{flex:none}}
+@media (prefers-reduced-motion:reduce){.rs *{transition:none!important}}
