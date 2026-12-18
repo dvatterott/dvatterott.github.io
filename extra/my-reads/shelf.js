@@ -195,7 +195,11 @@ function start(data){
   new ResizeObserver(draw).observe(root.querySelector('svg'));
 }
 
-const src=root.dataset.src||'books.json';
-(/\.json($|\?)/.test(src)?d3.json(src):d3.csv(src).then(rows=>rows.map(fromRow)))
+// data-src: where to read books (the sheet's published CSV, or a books.json).
+// data-fallback: used if data-src fails or comes back empty (e.g. Google is down).
+const load=u=>(/\.json($|\?)/.test(u)?d3.json(u):d3.csv(u).then(rows=>rows.map(fromRow)))
+  .then(d=>{if(!d||!d.filter(Boolean).length)throw new Error('no books in '+u);return d});
+const src=root.dataset.src||'books.json',fb=root.dataset.fallback;
+load(src).catch(err=>{if(!fb||fb===src)throw err;console.warn('My Reads: using fallback,',err);return load(fb)})
   .then(start).catch(()=>{$('.rs-sum').textContent='Could not load the reading list.'});
 })();

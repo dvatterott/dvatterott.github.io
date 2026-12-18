@@ -40,6 +40,7 @@
 .rs-card article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;border-top:4px solid var(--c,#586e75);padding-top:16px}
 .rs-cov{width:96px;aspect-ratio:2/3;border-radius:.3em;background:var(--c,#586e75);display:grid;place-items:center;padding:8px;color:#fff;font:14px/1.15 "PT Serif",Georgia,serif;text-align:center;overflow:hidden;box-shadow:rgba(0,0,0,.15) 0 1px 4px}
 .rs-cov img{width:100%;height:100%;object-fit:cover}
+.rs-cov:has(img){padding:0;background:none} /* category color only as the no-cover placeholder */
 .rs-card h3{font:bold 1.3em/1.2 "PT Serif",Georgia,serif;margin:0 0 .3em}
 .rs-meta{color:var(--mute);font-size:.95em;margin-bottom:.6em}
 .rs-card p{font-family:"PT Serif",Georgia,serif;margin:0;max-width:68ch}
