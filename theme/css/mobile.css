@@ -4,17 +4,27 @@
 
   /* Nav bar menu. The theme hides the menu links on phones and expects
      octopress.js to build a dropdown next to the search box, but the search
-     box is off, so phones got no menu. Show the links as a wrapping row. */
+     box is off, so phones got no menu. Show the links as a wrapping row,
+     left-aligned with the site title, with the same engraved separators as
+     desktop (dark line on the li, light line on the link). Every item has a
+     separator, shifted 2px left; the ul clips its edges, so the separator on
+     the first item of each line is hidden. */
   body > nav ul.main-navigation {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: .15em 1em;
-    margin: 0;
-    padding: .2em .75em;
+    overflow: hidden;
+    margin: 0 0 0 -.6em;  /* the nav bar already pads 18px; pull back the first link's padding */
+    padding: .2em 0;
   }
-  body > nav ul.main-navigation li { list-style: none; }
+  body > nav ul.main-navigation li {
+    list-style: none;
+    margin-left: -2px;
+    border-left: 1px solid #b0b0b0;
+  }
   body > nav ul.main-navigation a {
+    display: block;
+    padding: 0 .6em;
+    border-left: 1px solid #dedede;
     color: #6b6b6b;
     font-family: "PT Sans", "Helvetica Neue", Arial, sans-serif;
     text-shadow: #ebebeb 0 1px;
