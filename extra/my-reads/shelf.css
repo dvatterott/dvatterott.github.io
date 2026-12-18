@@ -20,6 +20,9 @@
 .rs svg{width:100%;display:block}
 .rs .yr{font:bold 19px "PT Serif",Georgia,serif;fill:var(--ink)}
 .rs .cnt,.rs .mo{font-size:12px;fill:var(--mute)}
+.rs .row.sel .cnt{fill:var(--ink)}
+.rs .row.sel .gb{opacity:.25}
+.rs .row.none .yr,.rs .row.none .cnt{fill:#b3b3b3}
 .rs .plank{fill:var(--wood)}
 .rs .grid{stroke:var(--line)}
 .rs .sp{cursor:pointer;transition:opacity .15s}
@@ -43,5 +46,7 @@
 .rs-au{margin-top:10px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rs-au button{min-height:32px;padding:0 12px;border:1px solid #b3b3b3;border-radius:.4em;background:#fff;cursor:pointer;font:inherit;color:var(--link)}
 .rs-hint{color:var(--mute)}
+.rs-tally{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.rs-tally b{color:var(--ink);font-family:"PT Serif",Georgia,serif}
 @media (max-width:600px){.rs-lg,.rs-ak{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rs-lg button,.rs-ak button,.rs-ak span{flex:none}}
 @media (prefers-reduced-motion:reduce){.rs *{transition:none!important}}

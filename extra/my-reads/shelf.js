@@ -49,6 +49,7 @@ root.innerHTML=`<p class="rs-sum">Loading books…</p>
 <div class="rs-row rs-lg"></div>
 <div class="rs-row rs-ak"></div>
 <input type="search" placeholder="Search title, author or genre" aria-label="Search title, author or genre">
+<p class="rs-tally" aria-live="polite" hidden></p>
 <svg role="img" aria-label="Bookshelf chart of books read by year"></svg>
 <section class="rs-card"><p class="rs-hint">Tap a spine to see the book and trace its author.</p></section>`;
 const $=s=>root.querySelector(s);
@@ -82,17 +83,21 @@ function draw(){
   const mon=d3.range(12).map(m=>({m,f:doy(new Date(2023,m,1))/365}));
   svg.append('g').selectAll('text').data(mon.filter((d,i)=>!narrow||i%3===0)).join('text').attr('class','mo')
     .attr('x',d=>x(d.f)+2).attr('y',14).text(d=>new Date(2023,d.m,1).toLocaleDateString(undefined,{month:'short'}));
-  const g=svg.append('g').selectAll('g').data(rows).join('g').attr('transform',r=>`translate(0,${r.t})`);
+  const g=svg.append('g').selectAll('g').data(rows).join('g').attr('class','row').attr('transform',r=>`translate(0,${r.t})`);
   g.selectAll('line').data(mon).join('line').attr('class','grid').attr('x1',d=>x(d.f)).attr('x2',d=>x(d.f)).attr('y1',0).attr('y2',function(){return d3.select(this.parentNode).datum().h});
   g.append('rect').attr('class','plank').attr('x',L).attr('width',W-L-R).attr('y',r=>r.h-6).attr('height',6).attr('rx',2);
   // Year label, counts, and a pages bar: length = pages that year, segments = genre share of pages
   g.append('text').attr('class','yr').attr('x',0).attr('y',20).text(r=>r.y);
-  g.append('text').attr('class','cnt').attr('x',0).attr('y',37).text(r=>{const n=segs.filter(s=>s.y===r.y&&!s.cont).length;return narrow?`${n} bks`:`${n} book${n===1?'':'s'}`});
-  g.append('text').attr('class','cnt').attr('x',0).attr('y',52).text(r=>`${k(ypages.get(r.y))} ${narrow?'pp':'pages'}`);
+  // Counts and bar are filled in by yrs(), which switches them to the current selection.
+  g.each(r=>{r.narrow=narrow;r.bw=(L-12)*ypages.get(r.y)/maxP});
+  g.append('text').attr('class','cnt cb').attr('x',0).attr('y',37);
+  g.append('text').attr('class','cnt cp').attr('x',0).attr('y',52);
+  g.append('g').attr('class','gb');
+  g.append('rect').attr('class','selbar').attr('x',0).attr('y',58).attr('height',6).attr('width',0);
   g.each(function(r){
-    const ys=segs.filter(s=>s.y===r.y),bw=(L-12)*ypages.get(r.y)/maxP;let acc=0;
+    const ys=segs.filter(s=>s.y===r.y),bw=r.bw;let acc=0;
     for(const[gname,col]of GROUPS){const pg=d3.sum(ys.filter(s=>books[s.i].g===gname),s=>s.pg);if(!pg)continue;const w=bw*pg/ypages.get(r.y);
-      d3.select(this).append('rect').attr('x',acc).attr('y',58).attr('width',w).attr('height',6).attr('fill',col).append('title').text(`${gname}: ~${Math.round(pg).toLocaleString()} pages`);acc+=w}
+      d3.select(this).select('.gb').append('rect').attr('x',acc).attr('y',58).attr('width',w).attr('height',6).attr('fill',col).append('title').text(`${gname}: ~${Math.round(pg).toLocaleString()} pages`);acc+=w}
   });
   const sp=g.selectAll('g.sp').data(r=>segs.filter(s=>s.y===r.y).map(s=>({...s,h:r.h}))).join('g').attr('class','sp')
     .attr('tabindex',0).attr('role','button').attr('aria-label',s=>`${books[s.i].t} by ${books[s.i].a}`)
@@ -125,7 +130,39 @@ function style(){
   R.selectAll('.thr-on path,.thr-on circle').classed('on',d=>d.a===selA);
   root.querySelectorAll('.rs-ak button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===selA));
   root.querySelectorAll('.rs-lg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===only));
-  R.selectAll('.sp').classed('dim',s=>{const b=books[s.i];return(selA&&b.a!==selA)||(only&&b.g!==only)||(q&&!(b.t+' '+b.a+' '+b.sub+' '+b.gn).toLowerCase().includes(q))}).classed('on',s=>s.i===sel);
+  R.selectAll('.sp').classed('dim',s=>!match(books[s.i])).classed('on',s=>s.i===sel);
+  tally();yrs();
+}
+
+// Per-year breakdown in each row's labels: the whole year, or just the selection.
+function yrs(){
+  const on=!!(only||selA||q);
+  d3.select(root).selectAll('g.row').each(function(r){
+    const row=d3.select(this),ys=segs.filter(s=>s.y===r.y),n=ys.filter(s=>!s.cont).length,pg=ypages.get(r.y);
+    const m=on?ys.filter(s=>match(books[s.i])):ys,mn=m.filter(s=>!s.cont).length,mp=d3.sum(m,s=>s.pg);
+    const bk=(a,b)=>r.narrow?(on?`${a}/${b} bks`:`${a} bks`):(on?`${a} of ${b} book${b===1?'':'s'}`:`${a} book${a===1?'':'s'}`);
+    row.classed('sel',on).classed('none',on&&!mp);
+    row.select('.cb').text(bk(mn,n));
+    row.select('.cp').text(`${k(mp)} ${r.narrow?'pp':'pages'}`);
+    row.select('.selbar').attr('width',on?r.bw*mp/pg:0).attr('fill',only?FILL.get(only):'var(--trace)')
+      .selectAll('title').data(on?[0]:[]).join('title').text(`~${Math.round(mp).toLocaleString()} of ~${Math.round(pg).toLocaleString()} pages`);
+  });
+}
+function match(b){return!((selA&&b.a!==selA)||(only&&b.g!==only)||(q&&!(b.t+' '+b.a+' '+b.sub+' '+b.gn).toLowerCase().includes(q)))}
+
+// Books and pages for whatever genre, author or search is selected.
+function tally(){
+  const t=$('.rs-tally');
+  if(!only&&!selA&&!q){t.hidden=true;return}
+  const m=books.filter(match),pg=d3.sum(m,b=>b.p),all=d3.sum(books,b=>b.p);
+  // e.g. "Epic fantasy by Brandon Sanderson", "Brandon Sanderson", "Matching “dune”"
+  let what=[only&&esc(only),selA&&(only?'by ':'')+esc(selA)].filter(Boolean).join(' ');
+  if(q)what=what?`${what} matching “${esc(q)}”`:`Matching “${esc(q)}”`;
+  t.hidden=false;
+  if(!m.length){t.innerHTML=`${what}: no books.`;return}
+  const ys=d3.extent(m,b=>+b.s.slice(0,4)),pct=all?Math.round(100*pg/all):0;
+  t.innerHTML=`${what}: <b>${m.length}</b> book${m.length>1?'s':''} · about <b>${Math.round(pg).toLocaleString()}</b> pages`+
+    ` · ${pct<1&&pg?'under 1':pct}% of all the pages I've read · ${ys[0]===ys[1]?ys[0]:ys[0]+'–'+ys[1]}`;
 }
 
 function au(a){
