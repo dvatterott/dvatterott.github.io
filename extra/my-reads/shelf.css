@@ -37,7 +37,8 @@
 .rs .thr-on circle{fill:var(--trace);opacity:0;pointer-events:none}
 .rs .thr-on .on{stroke-opacity:.9;opacity:1}
 .rs-card{margin-top:1em;min-height:3em}
-.rs-card article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;border-top:4px solid var(--c,#586e75);padding-top:16px}
+/* Same dotted divider as the theme's article headers (theme main.css, article header). */
+.rs-card article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding-top:1.5em;background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAABCAYAAACsXeyTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAFUlEQVQIHWNIS0sr/v//PwMMDzY+ADqMahlW4J91AAAAAElFTkSuQmCC') top left repeat-x}
 .rs-cov{width:96px;aspect-ratio:2/3;border-radius:.3em;background:var(--c,#586e75);display:grid;place-items:center;padding:8px;color:#fff;font:14px/1.15 "PT Serif",Georgia,serif;text-align:center;overflow:hidden;box-shadow:rgba(0,0,0,.15) 0 1px 4px}
 .rs-cov img{width:100%;height:100%;object-fit:cover}
 .rs-cov:has(img){padding:0;background:none} /* category color only as the no-cover placeholder */
