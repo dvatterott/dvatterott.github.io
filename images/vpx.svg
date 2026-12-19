@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" width="150" height="150">
+  <title>Visual Pinball X</title>
+  <!-- Flat icon after the Visual Pinball X logo: steel ball with the carved X, on black. -->
+  <circle cx="75" cy="75" r="75" fill="#000000"/>
+  <!-- long shadow, Numix style -->
+  <path d="M42 108 L88 150 A75 75 0 0 0 150 88 L108 42 Z" fill="#000" opacity=".12"/>
+  <circle cx="75" cy="75" r="47" fill="#c9cdd1"/>
+  <path d="M75 28 A47 47 0 0 0 28 75 A47 47 0 0 1 75 40 A47 47 0 0 1 116 62 A47 47 0 0 0 75 28 Z" fill="#eceff1"/>
+  <path d="M75 122 A47 47 0 0 0 122 75 A47 47 0 0 1 75 110 A47 47 0 0 1 34 88 A47 47 0 0 0 75 122 Z" fill="#a9aeb3"/>
+  <g fill="#1d1f21">
+    <!-- long stroke: upper right to lower left -->
+    <polygon points="94,44 103,51 61,108 52,101"/>
+    <!-- short stroke: upper left to lower right, ending short like the logo -->
+    <polygon points="55,62 61,55 101,88 95,95"/>
+  </g>
+</svg>

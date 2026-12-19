@@ -61,3 +61,10 @@
   }
   #content > div.page ul { padding-left: 1.2em; }
 }
+
+/* About Me: each section holds its own floated icon, so every section is
+   spaced the same however long its text is (screens 550px and wider). */
+@media only screen and (min-width: 550px) {
+  #content > div.page.about { padding-top: 2.5em; }
+  #content > div.page.about > p { display: flow-root; margin: 0 0 4.5em; }
+}
